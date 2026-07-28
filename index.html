@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun! 🎉</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Canvas & Particles -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Floating Balloons Container -->
+    <div id="balloons-container"></div>
+
+    <!-- Floating Music Toggle Button -->
+    <button id="music-btn" class="floating-btn" title="Putar / Hentikan Musik">
+        <i class="fas fa-music"></i>
+        <span class="music-waves">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <!-- Floating Theme/Edit Toggle Button -->
+    <button id="edit-btn" class="floating-btn edit-trigger-btn" title="Ubah Nama & Pesan">
+        <i class="fas fa-pen"></i>
+    </button>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        
+        <!-- HERO SECTION -->
+        <section id="hero-section" class="card hero-card">
+            <div class="badge-age" id="age-badge">
+                <span class="sparkle">✨</span> <span id="display-age">21</span> th <span class="sparkle">✨</span>
+            </div>
+            
+            <h1 class="glow-text" id="greeting-title">Happy Birthday!</h1>
+            <h2 class="recipient-name" id="recipient-name">Nama Penerima</h2>
+            <p class="subtitle" id="greeting-subtitle">Semoga harimu penuh kebahagiaan dan kejutan menyenangkan!</p>
+
+            <div class="hero-actions">
+                <button id="start-btn" class="btn btn-primary pulse">
+                    <i class="fas fa-gift"></i> Mulai Perayaan!
+                </button>
+            </div>
+        </section>
+
+        <!-- CAKE & CANDLE SECTION -->
+        <section id="cake-section" class="card section-card hidden">
+            <h2 class="section-title"><i class="fas fa-birthday-cake"></i> Tiup Lilinnya!</h2>
+            <p class="section-desc">Klik lilin di atas kue untuk meniupnya dan buat permohonan! 🕯️✨</p>
+
+            <div class="cake-container">
+                <div class="plate"></div>
+                <div class="cake">
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="icing"></div>
+                    <div class="drips">
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                        <div class="drip"></div>
+                    </div>
+                    
+                    <!-- Candles Container -->
+                    <div class="candles" id="candles-container">
+                        <div class="candle" id="candle-1">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="candle" id="candle-2">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="candle" id="candle-3">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wish-status" id="wish-status">
+                <p>👇 Klik lilin di atas untuk meniup!</p>
+            </div>
+        </section>
+
+        <!-- LETTER / ENVELOPE SECTION -->
+        <section id="letter-section" class="card section-card hidden">
+            <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> Surat Spesial Untukmu</h2>
+            <p class="section-desc">Klik amplop di bawah ini untuk membuka surat ucapan hangat!</p>
+
+            <div class="envelope-wrapper">
+                <div id="envelope" class="envelope">
+                    <div class="front flap"></div>
+                    <div class="front pocket"></div>
+                    <div class="letter">
+                        <div class="letter-corner top-left">🌸</div>
+                        <div class="letter-corner top-right">🌸</div>
+                        <div class="letter-content">
+                            <h3 id="letter-salutation">Dear Seseorang,</h3>
+                            <div id="letter-body" class="letter-body">
+                                <!-- Dynamic letter content -->
+                            </div>
+                            <div class="letter-footer">
+                                <span class="signature">Dengan senyuman, ❤️</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hearts">
+                        <div class="heart a1">❤️</div>
+                        <div class="heart a2">💖</div>
+                        <div class="heart a3">💕</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY SECTION -->
+        <section id="gallery-section" class="card section-card hidden">
+            <h2 class="section-title"><i class="fas fa-images"></i> Galeri Kenangan</h2>
+            <p class="section-desc">Kumpulan momen-momen manis yang tak terlupakan 📸</p>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Dynamic gallery cards loaded from config.js -->
+            </div>
+        </section>
+
+        <!-- BALLOON POP MINIGAME -->
+        <section id="balloon-game-section" class="card section-card hidden">
+            <h2 class="section-title"><i class="fas fa-gamepad"></i> Game Popping Balon!</h2>
+            <p class="section-desc">Pecahkan 5 balon warna-warni untuk mendapatkan pesan rahasia! 🎈</p>
+
+            <div class="game-stats">
+                <span>Skor: <strong id="pop-count">0</strong> / 5</span>
+            </div>
+
+            <div class="balloon-arena" id="balloon-arena">
+                <!-- Interactive balloons will spawn here -->
+            </div>
+
+            <div id="secret-reward" class="secret-reward hidden">
+                <i class="fas fa-crown crown-icon"></i>
+                <h3>Selamat! Kamu berhasil memecahkan semua balon! 🎉</h3>
+                <p>"Semoga tahun ini menjadi tahun yang paling membahagiakan, bertabur keberuntungan, dan dipenuhi orang-orang tersayang!"</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY -->
+    <div id="lightbox-modal" class="modal hidden">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img" alt="Enlarged photo">
+        <div id="modal-caption" class="modal-caption"></div>
+    </div>
+
+    <!-- QUICK EDIT MODAL FOR CUSTOMIZATION -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="edit-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sliders-h"></i> Sesuaikan Ucapan</h3>
+                <span class="close-edit-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="input-name">Nama Penerima:</label>
+                    <input type="text" id="input-name" class="form-control" placeholder="Contoh: Budi, Sarah, Sayang">
+                </div>
+                <div class="form-group">
+                    <label for="input-age">Usia:</label>
+                    <input type="number" id="input-age" class="form-control" placeholder="Contoh: 21">
+                </div>
+                <div class="form-group">
+                    <label for="input-title">Judul Utama:</label>
+                    <input type="text" id="input-title" class="form-control" placeholder="Contoh: Happy Birthday! 🎉">
+                </div>
+                <div class="form-group">
+                    <label for="input-subtitle">Sub Judul / Pesan Singkat:</label>
+                    <input type="text" id="input-subtitle" class="form-control" placeholder="Subjudul...">
+                </div>
+                <div class="form-group">
+                    <label for="input-letter">Pesan Surat Lengkap:</label>
+                    <textarea id="input-letter" class="form-control" rows="4" placeholder="Tulis pesan lengkap ucapan ulang tahun..."></textarea>
+                </div>
+
+                <div class="form-group border-top-divider">
+                    <label><i class="fas fa-image"></i> Foto Galeri 1:</label>
+                    <div class="file-upload-wrapper">
+                        <label for="input-img-1-file" class="btn-file-upload"><i class="fas fa-upload"></i> Pilih Foto dari HP/Laptop</label>
+                        <input type="file" id="input-img-1-file" accept="image/*" class="file-input-hidden">
+                        <span id="file-1-name" class="file-name-label">Belum ada file dipilih</span>
+                    </div>
+                    <input type="text" id="input-img-1-url" class="form-control" placeholder="Atau tempelkan Link/URL Foto 1..." style="margin-top: 8px;">
+                    <input type="text" id="input-img-1-caption" class="form-control" placeholder="Keterangan Foto 1..." style="margin-top: 6px;">
+                </div>
+
+                <div class="form-group border-top-divider">
+                    <label><i class="fas fa-image"></i> Foto Galeri 2:</label>
+                    <div class="file-upload-wrapper">
+                        <label for="input-img-2-file" class="btn-file-upload"><i class="fas fa-upload"></i> Pilih Foto dari HP/Laptop</label>
+                        <input type="file" id="input-img-2-file" accept="image/*" class="file-input-hidden">
+                        <span id="file-2-name" class="file-name-label">Belum ada file dipilih</span>
+                    </div>
+                    <input type="text" id="input-img-2-url" class="form-control" placeholder="Atau tempelkan Link/URL Foto 2..." style="margin-top: 8px;">
+                    <input type="text" id="input-img-2-caption" class="form-control" placeholder="Keterangan Foto 2..." style="margin-top: 6px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-config-btn" class="btn btn-primary"><i class="fas fa-save"></i> Simpan & Terapkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO ELEMENT FOR CUSTOM AUDIO (Optional) -->
+    <audio id="bg-audio" loop></audio>
+
+    <!-- JavaScript Files -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
